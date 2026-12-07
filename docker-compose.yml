@@ -1,0 +1,41 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: gmail-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "127.0.0.1:11435:11434"
+    environment:
+      OLLAMA_KEEP_ALIVE: "5m"
+
+  gmail-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gmail-agent
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    env_file:
+      - .env
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: qwen3:4b
+      CONFIG_PATH: /app/config/accounts.yaml
+      DATA_PATH: /data/accounts
+      SERVE_INTERVAL_MIN: "60"   # un passage toutes les 10 minutes
+      SERVE_WINDOW_DAYS: "7"     # mails des 7 derniers jours
+    volumes:
+      - ./app:/app
+      - ./config:/app/config:ro
+      - ./credentials:/credentials:ro
+      - ./data:/data
+    # Pas de ports : le port 8080 n'est publié que pendant l'autorisation
+    # (reauth.bat utilise -p 127.0.0.1:8080:8080).
+    working_dir: /app
+    command: ["python", "-u", "main.py", "serve"]
+
+volumes:
+  ollama_data:

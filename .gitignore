@@ -1,0 +1,34 @@
+# ===== SECRETS : ne jamais publier =====
+.env
+!.env.example
+credentials/*
+!credentials/.gitkeep
+credentials.json
+client_secret*.json
+**/token.json
+*.pem
+*.key
+
+# ===== DONNÉES PERSONNELLES (mails, jetons, rapports) =====
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db
+unread_*.json
+ALERTE_JETON.txt
+
+# Configuration contenant tes adresses mail (utilise accounts.example.yaml comme modèle)
+config/accounts.yaml
+
+# ===== Fichiers générés / locaux =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

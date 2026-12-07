@@ -1,0 +1,14 @@
+# Copie ce fichier en "accounts.yaml" et remplis tes comptes (accounts.yaml n'est jamais publié).
+# Les chemins sont ceux DANS le conteneur Docker : ne les change pas.
+accounts:
+  - id: perso                      # identifiant court, utilisé dans les commandes (auth perso)
+    email: ton.adresse@gmail.com
+    enabled: true
+    token_file: /data/accounts/perso/token.json
+    database: /data/accounts/perso/database.sqlite
+
+  - id: pro
+    email: autre.adresse@gmail.com
+    enabled: false                 # passe à true pour activer ce second compte
+    token_file: /data/accounts/pro/token.json
+    database: /data/accounts/pro/database.sqlite

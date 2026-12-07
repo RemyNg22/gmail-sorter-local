@@ -1,0 +1,30 @@
+# Règles par expéditeur : elles passent AVANT Qwen. La première règle qui correspond gagne.
+#
+#   match            : texte cherché dans l'expéditeur (nom + adresse), majuscules ignorées
+#   subject_contains : (facultatif) au moins un de ces mots doit apparaître dans l'objet
+#   categorie        : une valeur de categories.yaml
+#   importance       : CRITIQUE, IMPORTANTE, NORMALE ou FAIBLE
+#
+# Pour voir l'adresse exacte d'un expéditeur : dans Gmail, ouvre le mail,
+# puis "Afficher l'original". Vérifie le "match" avant d'ajouter une règle.
+# Un "match" trop large (ex. "gmail") classerait des mails sans rapport.
+
+rules:
+  - match: strava
+    categorie: RESEAUX_SOCIAUX
+    importance: FAIBLE
+
+  - match: apple.com
+    subject_contains: [invoice, facture, reçu, receipt]
+    categorie: ACHATS_LIVRAISONS
+    importance: NORMALE
+
+  - match: microsoft
+    subject_contains: [digest]
+    categorie: COMPTES_SERVICES
+    importance: FAIBLE
+
+  - match: microsoft
+    subject_contains: [entra]
+    categorie: COMPTES_SERVICES
+    importance: NORMALE
